@@ -7,11 +7,11 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:a40:1
 #SBATCH --time=2:0:00
-#SBATCH --output=../model/example/example_%j.log
+#SBATCH --output=../model/example_%j.log
 
 export GIT_PYTHON_REFRESH=quiet
 conda init
 source ~/.bashrc
-conda activate slurm-cnn
+conda activate torch-env
 
 python ../main.py --dest ./model/example
