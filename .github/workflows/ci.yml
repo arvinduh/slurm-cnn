@@ -1,0 +1,26 @@
+name: CI
+
+# On every PR and on main: catch syntax errors and undefined names, then
+# check the pipeline builds from its config and the job scripts match the
+# manifest. Uses CPU-only PyTorch; requirements.txt pins the CUDA build used
+# on the cluster, which CI doesn't need.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy pyyaml tensorboard flake8 pytest
+      - run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+      - run: python -m pytest -q
